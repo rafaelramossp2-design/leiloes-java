@@ -46,14 +46,13 @@ public class cadastroVIEW extends javax.swing.JFrame {
 
         jLabel2.setText("Valor");
 
-        jTextField2.setText("R$");
         jTextField2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jTextField2ActionPerformed(evt);
             }
         });
 
-        jButton1.setText("Cadastrar");
+        jButton1.setText("Cadastrar produto");
         jButton1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButton1ActionPerformed(evt);
@@ -72,7 +71,7 @@ public class cadastroVIEW extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(layout.createSequentialGroup()
                         .addGap(50, 50, 50)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -80,13 +79,13 @@ public class cadastroVIEW extends javax.swing.JFrame {
                             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                 .addComponent(jTextField1, javax.swing.GroupLayout.DEFAULT_SIZE, 120, Short.MAX_VALUE)
                                 .addComponent(jTextField2)
-                                .addComponent(jLabel1))))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(154, 154, 154)
-                        .addComponent(jButton1))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(139, 139, 139)
-                        .addComponent(jButton2)))
+                                .addComponent(jLabel1)))
+                        .addGap(82, 82, 82))
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(layout.createSequentialGroup()
+                            .addGap(6, 6, 6)
+                            .addComponent(jButton2))
+                        .addComponent(jButton1)))
                 .addContainerGap(148, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -116,22 +115,26 @@ public class cadastroVIEW extends javax.swing.JFrame {
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
 
+try {
 
-ProdutosDTO produto = new ProdutosDTO();
+    ProdutosDTO_1 produto = new ProdutosDTO_1();
 
-String nome = jTextField1.getText();
-String valor = jTextField2.getText();
-String status = "A Venda";
+    String nome = jTextField1.getText();
+    String valor = jTextField2.getText();
+    String status = "A Venda";
 
-produto.setNome(nome);
-produto.setValor(Integer.parseInt(valor));
-produto.setStatus(status);
+    produto.setNome(nome);
+    produto.setValor(Integer.parseInt(valor));
+    produto.setStatus(status);
 
-ProdutosDAO produtodao = new ProdutosDAO();
-produtodao.cadastrarProduto(produto);
+    ProdutosDAO produtodao = new ProdutosDAO();
+    produtodao.cadastrarProduto(produto);
 
-javax.swing.JOptionPane.showMessageDialog(null,"Produto cadastrado com sucesso!");
+    javax.swing.JOptionPane.showMessageDialog(null,"Produto cadastrado com sucesso!");
 
+} catch (Exception e) {
+    javax.swing.JOptionPane.showMessageDialog(null,"Erro: " + e);
+}
 
     }//GEN-LAST:event_jButton1ActionPerformed
 

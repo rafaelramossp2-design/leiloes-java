@@ -6,7 +6,7 @@ public class ProdutosDAO {
     Connection conn;
     PreparedStatement pstm;
 
-    public void cadastrarProduto(ProdutosDTO objprodutosdto){
+    public void cadastrarProduto(ProdutosDTO_1 objprodutosdto){
 
         String sql = "insert into produtos(nome,valor,status) values (?,?,?)";
 
