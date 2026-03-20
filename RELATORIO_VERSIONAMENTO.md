@@ -29,11 +29,18 @@ git branch -M main
 git push -u origin main
 ```
 
-### Saída do `git log --oneline` (cole após executar no seu PC)
+### Saída do `git log --oneline` (exemplo do ambiente de desenvolvimento)
 
 ```text
-(cole aqui a saída do comando git log --oneline)
+96bcc07 docs: README e relatório de versionamento; remove forms NetBeans desatualizados
+c35c73a feat: tela principal cadastroVIEW, salvar produto e mensagens de sucesso/erro
+17ecd88 feat: listagem de produtos na tabela com dados do MySQL
+e5463d7 style: tema visual (cores, fontes e bordas) para telas Swing
+a3b2452 feat: DTO, conexão MySQL e DAO (cadastro e listagem no banco)
+8ecbc6c Config: projeto NetBeans, script MySQL leiloes e driver JDBC no classpath
 ```
+
+Após novos commits no seu PC, atualize esta lista (rode `git log --oneline` de novo).
 
 ---
 
