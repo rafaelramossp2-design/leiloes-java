@@ -21,6 +21,7 @@ public class listagemVIEW extends javax.swing.JFrame {
         UiTheme.estilizarTitulo(jLabelTitulo);
         UiTheme.estilizarRotulo(jLabelContador);
         UiTheme.estilizarBotaoPrimario(jButtonVender);
+        UiTheme.estilizarBotaoSecundario(jButtonConsultarVendas);
         UiTheme.estilizarBotaoSecundario(jButtonAtualizar);
         UiTheme.estilizarTabela(tabelaProdutos, jScrollPane1);
         if (getContentPane() instanceof javax.swing.JPanel) {
@@ -98,6 +99,11 @@ public class listagemVIEW extends javax.swing.JFrame {
         }
     }
 
+    private void abrirConsultaVendas() {
+        vendasVIEW tela = new vendasVIEW();
+        tela.setVisible(true);
+    }
+
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -107,6 +113,7 @@ public class listagemVIEW extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         tabelaProdutos = new javax.swing.JTable();
         jButtonVender = new javax.swing.JButton();
+        jButtonConsultarVendas = new javax.swing.JButton();
         jButtonAtualizar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
@@ -132,6 +139,9 @@ public class listagemVIEW extends javax.swing.JFrame {
         jButtonVender.setText("Vender produto");
         jButtonVender.addActionListener(evt -> venderProdutoSelecionado());
 
+        jButtonConsultarVendas.setText("Consultar Vendas");
+        jButtonConsultarVendas.addActionListener(evt -> abrirConsultaVendas());
+
         jButtonAtualizar.setText("Atualizar listagem");
         jButtonAtualizar.addActionListener(this::jButtonAtualizarActionPerformed);
 
@@ -142,7 +152,10 @@ public class listagemVIEW extends javax.swing.JFrame {
                         .addComponent(jLabelTitulo, javax.swing.GroupLayout.DEFAULT_SIZE, 560, Short.MAX_VALUE)
                         .addComponent(jLabelContador, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(jScrollPane1)
-                        .addComponent(jButtonVender, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(layout.createSequentialGroup()
+                                .addComponent(jButtonVender, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(jButtonConsultarVendas, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                         .addComponent(jButtonAtualizar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE));
         layout.setVerticalGroup(
                 layout.createSequentialGroup()
@@ -171,6 +184,7 @@ public class listagemVIEW extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButtonAtualizar;
+    private javax.swing.JButton jButtonConsultarVendas;
     private javax.swing.JButton jButtonVender;
     private javax.swing.JLabel jLabelContador;
     private javax.swing.JLabel jLabelTitulo;
