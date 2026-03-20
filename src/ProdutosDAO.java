@@ -7,6 +7,13 @@ import java.util.List;
 
 public class ProdutosDAO {
 
+    /** Último erro da operação de listagem (para exibir na tela). */
+    private String ultimoErroListagem;
+
+    public String getUltimoErroListagem() {
+        return ultimoErroListagem;
+    }
+
     public boolean cadastrarProduto(ProdutosDTO produto) {
         String sql = "INSERT INTO produtos (nome, valor, status) VALUES (?, ?, ?)";
         Connection conn = new conectaDAO().connectDB();
@@ -25,10 +32,12 @@ public class ProdutosDAO {
     }
 
     public List<ProdutosDTO> listarProdutos() {
+        ultimoErroListagem = null;
         List<ProdutosDTO> lista = new ArrayList<>();
         String sql = "SELECT id, nome, valor, status FROM produtos ORDER BY id DESC";
         Connection conn = new conectaDAO().connectDB();
         if (conn == null) {
+            ultimoErroListagem = "Não foi possível conectar ao MySQL. Verifique se o servidor está ativo e se o banco \"leiloes\" existe.";
             return lista;
         }
         try (Connection c = conn; PreparedStatement pstm = c.prepareStatement(sql); ResultSet rs = pstm.executeQuery()) {
@@ -41,7 +50,8 @@ public class ProdutosDAO {
                 lista.add(p);
             }
         } catch (SQLException e) {
-            System.err.println("Erro ao listar produtos: " + e.getMessage());
+            ultimoErroListagem = "Erro ao consultar produtos: " + e.getMessage();
+            System.err.println(ultimoErroListagem);
         }
         return lista;
     }
