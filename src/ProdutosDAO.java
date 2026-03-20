@@ -7,6 +7,9 @@ import java.util.List;
 
 public class ProdutosDAO {
 
+    public static final String STATUS_A_VENDA = "A Venda";
+    public static final String STATUS_VENDIDO = "Vendido";
+
     /** Último erro da operação de listagem (para exibir na tela). */
     private String ultimoErroListagem;
 
@@ -27,6 +30,26 @@ public class ProdutosDAO {
             return pstm.executeUpdate() > 0;
         } catch (SQLException e) {
             System.err.println("Erro ao cadastrar produto: " + e.getMessage());
+            return false;
+        }
+    }
+
+    /**
+     * Atualiza o status do produto para &quot;Vendido&quot; (somente se estiver &quot;A Venda&quot;).
+     */
+    public boolean venderProduto(int idProduto) {
+        String sql = "UPDATE produtos SET status = ? WHERE id = ? AND status = ?";
+        Connection conn = new conectaDAO().connectDB();
+        if (conn == null) {
+            return false;
+        }
+        try (Connection c = conn; PreparedStatement pstm = c.prepareStatement(sql)) {
+            pstm.setString(1, STATUS_VENDIDO);
+            pstm.setInt(2, idProduto);
+            pstm.setString(3, STATUS_A_VENDA);
+            return pstm.executeUpdate() > 0;
+        } catch (SQLException e) {
+            System.err.println("Erro ao vender produto: " + e.getMessage());
             return false;
         }
     }
