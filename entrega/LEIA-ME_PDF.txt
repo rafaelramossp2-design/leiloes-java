@@ -1,0 +1,13 @@
+Como gerar o PDF para entrega
+===========================
+
+1) Abra no navegador (Chrome ou Edge):
+   entrega\ATIVIDADE4_Evidencias_Versionamento.html
+
+2) Pressione Ctrl+P e escolha "Salvar como PDF" ou "Microsoft Print to PDF".
+
+3) Opcional: abra ATIVIDADE4_Evidencias_Versionamento.md no Word/LibreOffice
+   e exporte para PDF (permite colar prints nas seções indicadas).
+
+Repositório de referência:
+https://github.com/rafaelramossp2-design/leiloes-java

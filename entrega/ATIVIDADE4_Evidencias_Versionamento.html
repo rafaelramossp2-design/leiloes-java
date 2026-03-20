@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Atividade 4 — Evidências de versionamento</title>
+  <style>
+    body { font-family: "Segoe UI", Arial, sans-serif; line-height: 1.45; max-width: 800px; margin: 2rem auto; padding: 0 1.5rem; color: #222; }
+    h1 { font-size: 1.5rem; border-bottom: 2px solid #2e7d32; padding-bottom: 0.35rem; }
+    h2 { font-size: 1.15rem; margin-top: 1.75rem; color: #1b5e20; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 0.75rem 0; }
+    th, td { border: 1px solid #ccc; padding: 0.45rem 0.5rem; text-align: left; vertical-align: top; }
+    th { background: #e8f5e9; }
+    pre, .mono { font-family: Consolas, "Courier New", monospace; background: #f5f5f5; padding: 0.75rem; overflow-x: auto; font-size: 0.82rem; border: 1px solid #ddd; border-radius: 4px; }
+    .note { background: #fff8e1; border-left: 4px solid #ffc107; padding: 0.6rem 1rem; margin: 1rem 0; font-size: 0.95rem; }
+    a { color: #1565c0; }
+    @media print {
+      body { margin: 0; max-width: none; }
+      h1 { page-break-after: avoid; }
+      h2 { page-break-after: avoid; }
+      .no-print { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <p class="no-print"><strong>Dica:</strong> use <kbd>Ctrl+P</kbd> → <strong>Salvar como PDF</strong> / <strong>Microsoft Print to PDF</strong>.</p>
+
+  <h1>Atividade 4 — Evidências de versionamento (Git)</h1>
+  <p><strong>Repositório remoto (Rafael):</strong><br />
+  <a href="https://github.com/rafaelramossp2-design/leiloes-java">https://github.com/rafaelramossp2-design/leiloes-java</a></p>
+  <p><strong>Aluno:</strong> __________________ &nbsp; <strong>Data:</strong> 20/03/2026</p>
+
+  <h2>1. Branch <code>melhorias</code></h2>
+  <p>Comandos utilizados no fluxo da atividade:</p>
+  <pre>git checkout -b melhorias
+git add .
+git commit -m "descrição da funcionalidade"
+git push -u origin melhorias</pre>
+  <p class="note"><em>Espaço para print:</em> tela de <strong>Branches</strong> no GitHub.</p>
+
+  <h2>2. Commits na branch <code>melhorias</code></h2>
+  <table>
+    <thead><tr><th>#</th><th>Hash</th><th>Data</th><th>Mensagem</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>49e1247</td><td>2026-03-20</td><td>feat: ProdutosDAO — método venderProduto (atualiza status para Vendido)</td></tr>
+      <tr><td>2</td><td>2cd8759</td><td>2026-03-20</td><td>feat: ProdutosDAO — listarProdutosVendidos (filtro por status Vendido)</td></tr>
+      <tr><td>3</td><td>2d74290</td><td>2026-03-20</td><td>feat: criada tela vendasVIEW (listagem apenas de itens vendidos)</td></tr>
+      <tr><td>4</td><td>160d2cb</td><td>2026-03-20</td><td>feat: listagem — botão Vender produto e integração com venderProduto()</td></tr>
+      <tr><td>5</td><td>f20addd</td><td>2026-03-20</td><td>feat: listagem — botão Consultar Vendas abrindo vendasVIEW</td></tr>
+      <tr><td>6</td><td>1ae2d49</td><td>2026-03-20</td><td>feat: cadastro — botão Consultar Vendas abrindo vendasVIEW</td></tr>
+      <tr><td>7</td><td>f44b148</td><td>2026-03-20</td><td>chore: script SQL para limpar produtos e inserir 20 exemplos</td></tr>
+    </tbody>
+  </table>
+  <p class="note"><em>Espaço para print:</em> aba <strong>Commits</strong> no GitHub ou resultado de <code>git log --oneline --graph</code>.</p>
+
+  <h2>3. Merge na branch principal</h2>
+  <table>
+    <thead><tr><th>Hash</th><th>Data</th><th>Mensagem</th></tr></thead>
+    <tbody>
+      <tr><td>4f17ef7</td><td>2026-03-20</td><td>Merge branch 'melhorias' into master</td></tr>
+    </tbody>
+  </table>
+  <pre>git checkout master
+git merge --no-ff melhorias -m "Merge branch 'melhorias' into master"</pre>
+  <p class="note"><em>Espaço para print:</em> Pull Request merged (se usou GitHub) ou grafo de commits com merge.</p>
+
+  <h2>4. Observação</h2>
+  <p>Se o <code>git push</code> retornar erro <strong>403</strong>, verifique permissão no repositório ou use <strong>fork</strong> + Pull Request.</p>
+</body>
+</html>
