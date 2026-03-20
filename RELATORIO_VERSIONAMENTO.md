@@ -32,6 +32,8 @@ git push -u origin main
 ### Saída do `git log --oneline` (exemplo do ambiente de desenvolvimento)
 
 ```text
+ec670a1 docs: atualiza exemplo de git log no relatório
+f6223f1 Correção de bug em UiTheme (botões sem cor no look-and-feel Nimbus)
 96bcc07 docs: README e relatório de versionamento; remove forms NetBeans desatualizados
 c35c73a feat: tela principal cadastroVIEW, salvar produto e mensagens de sucesso/erro
 17ecd88 feat: listagem de produtos na tabela com dados do MySQL
@@ -69,6 +71,8 @@ _(print da aba **Commits** ou do histórico no GitHub Desktop / site)_
 | style: tema visual (cores, fontes e bordas) para telas Swing | `UiTheme.java` |
 | feat: listagem de produtos na tabela com dados do MySQL | `listagemVIEW.java` |
 | feat: tela principal cadastroVIEW, salvar produto e mensagens de sucesso/erro | `cadastroVIEW.java` (tela principal e fluxo de salvar) |
+| docs: README e relatório… | `README.md`, `RELATORIO_VERSIONAMENTO.md`, remoção de `.form` desatualizados |
+| Correção de bug em UiTheme… | `setOpaque(true)` nos botões para o Nimbus respeitar as cores |
 
 ---
 
