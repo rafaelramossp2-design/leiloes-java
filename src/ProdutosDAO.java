@@ -54,6 +54,35 @@ public class ProdutosDAO {
         }
     }
 
+    /** Lista apenas produtos com status &quot;Vendido&quot;. */
+    public List<ProdutosDTO> listarProdutosVendidos() {
+        ultimoErroListagem = null;
+        List<ProdutosDTO> lista = new ArrayList<>();
+        String sql = "SELECT id, nome, valor, status FROM produtos WHERE status = ? ORDER BY id DESC";
+        Connection conn = new conectaDAO().connectDB();
+        if (conn == null) {
+            ultimoErroListagem = "Não foi possível conectar ao MySQL. Verifique se o servidor está ativo e se o banco \"leiloes\" existe.";
+            return lista;
+        }
+        try (Connection c = conn; PreparedStatement pstm = c.prepareStatement(sql)) {
+            pstm.setString(1, STATUS_VENDIDO);
+            try (ResultSet rs = pstm.executeQuery()) {
+                while (rs.next()) {
+                    ProdutosDTO p = new ProdutosDTO();
+                    p.setId(rs.getInt("id"));
+                    p.setNome(rs.getString("nome"));
+                    p.setValor(rs.getInt("valor"));
+                    p.setStatus(rs.getString("status"));
+                    lista.add(p);
+                }
+            }
+        } catch (SQLException e) {
+            ultimoErroListagem = "Erro ao consultar produtos vendidos: " + e.getMessage();
+            System.err.println(ultimoErroListagem);
+        }
+        return lista;
+    }
+
     public List<ProdutosDTO> listarProdutos() {
         ultimoErroListagem = null;
         List<ProdutosDTO> lista = new ArrayList<>();
