@@ -60,6 +60,7 @@ public final class UiTheme {
     }
 
     public static void estilizarBotaoPrimario(JButton btn) {
+        btn.setOpaque(true);
         btn.setBackground(PRIMARY);
         btn.setForeground(Color.WHITE);
         btn.setFocusPainted(false);
@@ -68,6 +69,7 @@ public final class UiTheme {
     }
 
     public static void estilizarBotaoSecundario(JButton btn) {
+        btn.setOpaque(true);
         btn.setBackground(ACCENT);
         btn.setForeground(Color.WHITE);
         btn.setFocusPainted(false);
