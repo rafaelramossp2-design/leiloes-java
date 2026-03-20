@@ -18,6 +18,7 @@ public class cadastroVIEW extends javax.swing.JFrame {
         UiTheme.estilizarCampo(jTextField2);
         UiTheme.estilizarBotaoPrimario(jButton1);
         UiTheme.estilizarBotaoSecundario(jButton2);
+        UiTheme.estilizarBotaoSecundario(jButtonConsultarVendas);
         if (getContentPane() instanceof javax.swing.JPanel) {
             ((javax.swing.JPanel) getContentPane()).setBorder(javax.swing.BorderFactory.createEmptyBorder(24, 28, 24, 28));
         }
@@ -34,6 +35,7 @@ public class cadastroVIEW extends javax.swing.JFrame {
         jTextField2 = new javax.swing.JTextField();
         jButton1 = new javax.swing.JButton();
         jButton2 = new javax.swing.JButton();
+        jButtonConsultarVendas = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -54,6 +56,9 @@ public class cadastroVIEW extends javax.swing.JFrame {
         jButton2.setText("Listar produtos");
         jButton2.addActionListener(this::jButton2ActionPerformed);
 
+        jButtonConsultarVendas.setText("Consultar Vendas");
+        jButtonConsultarVendas.addActionListener(this::jButtonConsultarVendasActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -66,7 +71,8 @@ public class cadastroVIEW extends javax.swing.JFrame {
                                         .addComponent(jLabel2)
                                         .addComponent(jTextField2)
                                         .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(jButton2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                        .addComponent(jButton2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(jButtonConsultarVendas, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                                 .addGap(0, 0, 0)));
         layout.setVerticalGroup(
                 layout.createSequentialGroup()
@@ -83,6 +89,8 @@ public class cadastroVIEW extends javax.swing.JFrame {
                         .addComponent(jButton1)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(jButton2)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jButtonConsultarVendas)
                         .addContainerGap(20, Short.MAX_VALUE));
 
         pack();
@@ -150,6 +158,11 @@ public class cadastroVIEW extends javax.swing.JFrame {
         tela.setVisible(true);
     }//GEN-LAST:event_jButton2ActionPerformed
 
+    private void jButtonConsultarVendasActionPerformed(java.awt.event.ActionEvent evt) {
+        vendasVIEW tela = new vendasVIEW();
+        tela.setVisible(true);
+    }
+
     public static void main(String args[]) {
         UiTheme.aplicarNimbusSeDisponivel();
         java.awt.EventQueue.invokeLater(() -> new cadastroVIEW().setVisible(true));
@@ -158,6 +171,7 @@ public class cadastroVIEW extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
+    private javax.swing.JButton jButtonConsultarVendas;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabelTitulo;
